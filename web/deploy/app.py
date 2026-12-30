@@ -6,7 +6,15 @@ import importlib
 import os
 from pydantic import ValidationError
 from pathlib import Path
+import sys
 import streamlit as st
+
+# Streamlit Cloud runs an entrypoint from its own subdirectory. Keep imports
+# anchored at the repository root so the sibling packages resolve reliably.
+REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
 from core.schemas import ProposalInput
 from core.diagnostics import review_fallback_notice, safe_trace_content
 import core.settings as settings_runtime
