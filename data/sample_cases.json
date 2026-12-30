@@ -1,0 +1,35 @@
+[
+  {
+    "title": "Automate invoice reconciliation",
+    "department": "Finance Operations",
+    "vendor": "LedgerFlow",
+    "amount": 18000,
+    "projected_annual_benefit": 12000,
+    "payback_months": 18,
+    "project_horizon_years": 3,
+    "project_description": "Deploy invoice matching automation to reduce manual reconciliation time and late payment errors across the finance team.",
+    "market_notes": "The department has documented recurring invoice backlog and completed a small pilot with positive staff feedback."
+  },
+  {
+    "title": "Customer analytics platform",
+    "department": "Product",
+    "vendor": "Northstar Data",
+    "amount": 76000,
+    "projected_annual_benefit": 42000,
+    "payback_months": 20,
+    "project_horizon_years": 4,
+    "project_description": "Purchase a customer analytics platform to improve retention targeting, product prioritization, and campaign measurement.",
+    "market_notes": "Two vendors have been shortlisted. Product leadership expects improved retention but the assumptions need confirmation against a controlled pilot."
+  },
+  {
+    "title": "Regional fulfillment expansion",
+    "department": "Operations",
+    "vendor": "RapidRoute Systems",
+    "amount": 145000,
+    "projected_annual_benefit": 35000,
+    "payback_months": 42,
+    "project_horizon_years": 3,
+    "project_description": "Expand regional fulfillment capacity and add a routing system to support a possible increase in customer orders.",
+    "market_notes": "Early demand estimates are directional and no signed customer commitments were included with this proposal."
+  }
+]

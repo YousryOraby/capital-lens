@@ -1,0 +1,11 @@
+{
+  "currency": "USD",
+  "delegation_of_authority": [
+    {"max_amount": 25000, "tier": "Tier 1", "required_approver": "Department lead"},
+    {"max_amount": 100000, "tier": "Tier 2", "required_approver": "CFO"},
+    {"max_amount": null, "tier": "Tier 3", "required_approver": "Executive committee"}
+  ],
+  "default_discount_rate": 0.1,
+  "max_payback_months": 24,
+  "minimum_roi_percent": 20
+}
