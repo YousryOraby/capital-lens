@@ -1,3 +1,12 @@
+---
+title: Capital Lens
+emoji: 🧭
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 7860
+---
+
 # Capital Lens
 
 **A traceable, multi-agent workspace for reviewing funding proposals.**
@@ -93,12 +102,19 @@ Optional settings:
 
 Web search is optional. If it is disabled, the market reviewer uses the market notes supplied with the proposal and should not be treated as having independently verified current market information. A working app without a model key uses deterministic demo reviews; those are demonstrations, not AI-generated analysis.
 
-## Deploy to Streamlit Community Cloud
+## Deploy with Docker
 
-1. Connect the `YousryOraby/capital-lens` GitHub repository in Streamlit Community Cloud.
-2. Set the app entry point to `web/deploy/app.py`.
-3. Add `GROQ_API_KEY` in the app’s Secrets settings. Add `LLM_PROVIDER = "groq"` if needed.
-4. Save and allow Streamlit to rebuild the app.
+Build and run the same container locally before deployment:
+
+```bash
+docker compose up --build
+```
+
+Open `http://localhost:7863`. Compose maps local port `7863` to the app’s container port `7860`. The service is named `app` and its container is `capital-lens-milestone2`.
+
+For Hugging Face Spaces, create a new Space with the **Docker** SDK and push this repository to it. The Space reads the Docker SDK metadata above and exposes the app on port `7860`. Add `GROQ_API_KEY` in the Space settings under **Variables and secrets**; never commit credentials.
+
+The same repository can also run on Streamlit Community Cloud with `web/deploy/app.py` as its entry point, but Docker Spaces is the deployment path demonstrated in the Milestone 2 videos.
 
 Never commit `.env`, `secrets.toml`, or API keys to GitHub.
 
@@ -125,4 +141,4 @@ No license has been added yet. All rights are reserved unless a license is inclu
 
 ### ملخص بالعربي
 
-**Capital Lens** مساحة لمراجعة مقترحات التمويل. بتنسّق بين ثلاثة مراجعين متخصصين في الالتزام، والتحليل المالي، والسوق، وبعدها بتعرض توصية موحّدة مع المخاطر والشروط وسجل خطوات المراجعة. تقدر تشغّله محليًا أو على Streamlit Community Cloud. من غير مفتاح نموذج بيشتغل بوضع تجريبي حتمي؛ لذلك لازم تراجع الأدلة والبيانات بنفسك قبل اتخاذ أي قرار.
+**Capital Lens** مساحة لمراجعة مقترحات التمويل. بتنسّق بين ثلاثة مراجعين متخصصين في الالتزام، والتحليل المالي، والسوق، وبعدها بتعرض توصية موحّدة مع المخاطر والشروط وسجل خطوات المراجعة. تقدر تشغّله محليًا داخل Docker أو تنشره على Hugging Face Spaces بنمط Docker. من غير مفتاح نموذج بيشتغل بوضع تجريبي حتمي؛ لذلك لازم تراجع الأدلة والبيانات بنفسك قبل اتخاذ أي قرار.

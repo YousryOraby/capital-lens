@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    container_name: capital-lens-milestone2
+    ports:
+      - "7863:7860"
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-groq}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-20b}
+      ENABLE_WEB_SEARCH: ${ENABLE_WEB_SEARCH:-false}
+    restart: unless-stopped
