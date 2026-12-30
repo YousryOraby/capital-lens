@@ -1,18 +1,128 @@
 # Capital Lens
 
-Capital Lens reviews funding proposals with a compliance auditor, quantitative analyst, market researcher, and a deterministic council decision policy.
+**A traceable, multi-agent workspace for reviewing funding proposals.**
 
-## Streamlit Community Cloud
+Capital Lens turns a proposal into a structured review that decision-makers can inspect. Three specialist reviewers assess policy fit, financial value, and market context; a supervisor combines their work into a decision memo with findings, risks, conditions, and a run trace.
 
-- Entrypoint: `web/deploy/app.py`
-- Python dependencies: `requirements.txt`
-- Add `GROQ_API_KEY` in the app's Streamlit Cloud secrets settings to enable Groq. The app can run in deterministic demo mode without a key.
-- Never commit `.env` or `.streamlit/secrets.toml`.
+> **Decision support only.** Capital Lens helps organize a review. It does not replace financial, legal, or investment advice, source verification, or required organizational approvals.
 
-## Local run
+**Try the app:** [capital-lens.streamlit.app](https://capital-lens.streamlit.app/)
+
+## What it does
+
+- Accepts proposal details such as department, vendor, requested funding, expected annual benefit, payback period, project horizon, and market notes.
+- Runs three focused reviews:
+  - **Compliance Auditor** checks the proposal against configured policy and approval rules.
+  - **Quant Analyst** calculates financial metrics using deterministic formulas.
+  - **Market Researcher** reviews supplied market notes and can use optional web search when enabled.
+- Produces a consolidated recommendation: **Approve**, **Approve with conditions**, **Revise**, or **Decline**.
+- Shows the reviewers’ findings, risks, evidence, financial metrics, and workflow trace.
+- Exports the resulting memo as JSON.
+- Supports Groq, optional local Ollama, and a deterministic demo mode when no model is configured.
+
+## How a review flows
+
+```text
+Proposal details
+       ↓
+Supervisor coordinates specialist reviewers
+       ├── Compliance Auditor
+       ├── Quant Analyst
+       └── Market Researcher
+       ↓
+Policy checks + deterministic financial calculations
+       ↓
+Consolidated decision memo + trace
+```
+
+The model can help interpret and summarize review inputs. Financial calculations and configured policy thresholds are handled in application code so those outputs remain inspectable and repeatable.
+
+## Run locally
+
+### Requirements
+
+- Python 3.11 or newer
+- A Groq API key for model-backed reviews; without one, the app starts in deterministic demo mode
+
+### Setup
+
+```bash
+git clone https://github.com/YousryOraby/capital-lens.git
+cd capital-lens
+python -m venv .venv
+```
+
+Activate the environment, then install dependencies:
+
+```powershell
+# Windows PowerShell
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+```bash
+# macOS / Linux
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Start the app:
 
 ```bash
 streamlit run web/deploy/app.py
 ```
 
-The review is decision support and does not replace professional review or required organizational approvals.
+Open the local address printed by Streamlit, usually `http://localhost:8501`.
+
+## Configuration
+
+Set secrets in your shell or in Streamlit Community Cloud under **App settings → Secrets**. Use valid TOML syntax:
+
+```toml
+LLM_PROVIDER = "groq"
+GROQ_API_KEY = "your-groq-api-key"
+```
+
+Optional settings:
+
+| Setting | Purpose |
+| --- | --- |
+| `LLM_PROVIDER` | Selects the configured model provider, such as `groq` or `ollama`. |
+| `GROQ_API_KEY` | Enables Groq-backed reviews. Keep this private. |
+| `ENABLE_WEB_SEARCH` | Enables optional live search for market context when set to `true`. |
+
+Web search is optional. If it is disabled, the market reviewer uses the market notes supplied with the proposal and should not be treated as having independently verified current market information. A working app without a model key uses deterministic demo reviews; those are demonstrations, not AI-generated analysis.
+
+## Deploy to Streamlit Community Cloud
+
+1. Connect the `YousryOraby/capital-lens` GitHub repository in Streamlit Community Cloud.
+2. Set the app entry point to `web/deploy/app.py`.
+3. Add `GROQ_API_KEY` in the app’s Secrets settings. Add `LLM_PROVIDER = "groq"` if needed.
+4. Save and allow Streamlit to rebuild the app.
+
+Never commit `.env`, `secrets.toml`, or API keys to GitHub.
+
+## Project structure
+
+```text
+agents/       Specialist reviewers and their tools
+core/         Shared schemas, settings, and deterministic review rules
+data/         Sample proposal cases
+infra/        Model setup, workflow orchestration, and tracing
+web/deploy/   Streamlit application entry point
+main.py       Command-line entry point
+```
+
+## Current scope and data notes
+
+Capital Lens reviews funding proposals using the information entered by the user, configured policy rules, and any enabled model or search integrations. It does not automatically validate every claim or guarantee that external information is current. Reviewers should inspect cited evidence and confirm important facts before acting on a recommendation.
+
+## License
+
+No license has been added yet. All rights are reserved unless a license is included in this repository.
+
+---
+
+### ملخص بالعربي
+
+**Capital Lens** مساحة لمراجعة مقترحات التمويل. بتنسّق بين ثلاثة مراجعين متخصصين في الالتزام، والتحليل المالي، والسوق، وبعدها بتعرض توصية موحّدة مع المخاطر والشروط وسجل خطوات المراجعة. تقدر تشغّله محليًا أو على Streamlit Community Cloud. من غير مفتاح نموذج بيشتغل بوضع تجريبي حتمي؛ لذلك لازم تراجع الأدلة والبيانات بنفسك قبل اتخاذ أي قرار.
